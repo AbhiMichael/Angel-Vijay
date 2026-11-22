@@ -267,21 +267,50 @@ document.querySelector('#copy-reply').onclick=async()=>{try{await navigator.clip
 document.querySelector('#share-reply').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Wedding RSVP — Angel & Vijay',text:reply});}catch(e){if(e.name!=='AbortError')document.querySelector('#reply-status').textContent='Please copy your reply and send it to the family.'}}else{window.open('https://wa.me/?text='+encodeURIComponent(reply),'_blank','noopener,noreferrer');}};
 
 // Fixed ceremony instant in India time, independent of the visitor's timezone.
-const weddingCountdown=document.querySelector('.rsvp-countdown');
-if(weddingCountdown){
- const weddingInstant=Date.parse(weddingCountdown.dataset.weddingDate);
- const fields=['days','hours','minutes','seconds'].map(unit=>weddingCountdown.querySelector('[data-unit="'+unit+'"]'));
- let countdownInterval;
- function updateWeddingCountdown(){
-  const remaining=Math.max(0,Math.ceil((weddingInstant-Date.now())/1000));
-  const values=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];
-  fields.forEach((field,index)=>{field.textContent=String(values[index]).padStart(2,'0');});
-  if(remaining===0){
-   clearInterval(countdownInterval);
-   weddingCountdown.nextElementSibling.hidden=false;
+const weddingCountdown = document.querySelector('.rsvp-countdown');
+if (weddingCountdown) {
+  const weddingInstant = Date.parse(weddingCountdown.dataset.weddingDate);
+  const units = ['days', 'hours', 'minutes', 'seconds'];
+  const fields = units.map(unit => weddingCountdown.querySelector('[data-unit="' + unit + '"]'));
+  let countdownInterval;
+  let lastValues = {};
+
+  function updateWeddingCountdown() {
+    const remaining = Math.max(0, Math.ceil((weddingInstant - Date.now()) / 1000));
+    const values = [
+      Math.floor(remaining / 86400),
+      Math.floor(remaining / 3600) % 24,
+      Math.floor(remaining / 60) % 60,
+      remaining % 60
+    ];
+
+    fields.forEach((field, index) => {
+      if (!field) return;
+      const formatted = String(values[index]).padStart(2, '0');
+      const unitKey = units[index];
+      if (field.textContent !== formatted) {
+        field.textContent = formatted;
+        const unitWrap = field.closest('.countdown-unit') || field.parentElement;
+        if (unitWrap && lastValues[unitKey] !== undefined) {
+          unitWrap.classList.remove('flip-tick');
+          void unitWrap.offsetWidth;
+          unitWrap.classList.add('flip-tick');
+        }
+        lastValues[unitKey] = formatted;
+      }
+    });
+
+    if (remaining === 0) {
+      clearInterval(countdownInterval);
+      if (weddingCountdown.nextElementSibling) {
+        weddingCountdown.nextElementSibling.hidden = false;
+      }
+    }
   }
- }
- countdownInterval=setInterval(updateWeddingCountdown,1000);
- updateWeddingCountdown();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateWeddingCountdown();});
+
+  countdownInterval = setInterval(updateWeddingCountdown, 1000);
+  updateWeddingCountdown();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateWeddingCountdown();
+  });
 }
