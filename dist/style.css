@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
 
 #music-toggle {
     position: fixed;
@@ -2545,8 +2545,8 @@ body.loading-locked {
 }
 
 .loader-title {
-    font-family: 'Great Vibes', cursive, var(--serif);
-    font-size: clamp(48px, 12vw, 68px);
+    font-family: 'Alex Brush', cursive, var(--serif);
+    font-size: clamp(50px, 12.5vw, 72px);
     font-weight: 400;
     color: var(--navy);
     line-height: 1.15;
@@ -2554,9 +2554,9 @@ body.loading-locked {
 }
 
 .loader-title em {
-    font-size: 0.82em;
+    font-size: 0.85em;
     color: #ad8d51;
-    font-style: italic;
+    font-style: normal;
 }
 
 .loader-subtitle {
